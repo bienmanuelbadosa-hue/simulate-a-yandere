@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dwyvm24c5lahg"]
+
+[ext_resource type="PackedScene" uid="uid://cqitkyyoxc3yk" path="res://scenes/Player.tscn" id="1_elqb8"]
+
+[node name="Main" type="Node3D" unique_id=1033189761]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=389523555]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=655021639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+use_collision = true
+collision_mask = 3
+size = Vector3(20, 1, 20)
+
+[node name="Wall" type="CSGBox3D" parent="." unique_id=1463948750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9031506, 2.6893506, 0)
+use_collision = true
+size = Vector3(0.355, 3.59, 10.035)
+
+[node name="Player" parent="." unique_id=1725478096 instance=ExtResource("1_elqb8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0637815, 1.0000008, 0.35431623)
