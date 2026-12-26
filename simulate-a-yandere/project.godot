@@ -13,6 +13,7 @@ config_version=5
 config/name="Simulate a Yandere"
 run/main_scene="uid://dwyvm24c5lahg"
 config/features=PackedStringArray("4.7", "Mobile")
+run/max_fps=60
 config/icon="res://icon.svg"
 
 [display]
