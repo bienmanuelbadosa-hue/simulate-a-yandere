@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cnyffovgubveu"]
+
+[ext_resource type="Script" uid="uid://bgcdosbyvkr3s" path="res://scenes/Student.gd" id="1_74cq7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_818dx"]
+radius = 0.3
+height = 1.7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p0vlq"]
+radius = 0.3
+height = 1.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_v6fml"]
+
+[node name="Student" type="CharacterBody3D" unique_id=557315767]
+collision_layer = 4
+script = ExtResource("1_74cq7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=16142542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_818dx")
+
+[node name="Model" type="Node3D" parent="." unique_id=1966133247]
+
+[node name="Body" type="MeshInstance3D" parent="Model" unique_id=1244562918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("CapsuleMesh_p0vlq")
+
+[node name="Nose" type="MeshInstance3D" parent="Model" unique_id=502442352]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 1.295, -0.41272002)
+mesh = SubResource("BoxMesh_v6fml")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1993581043]
+
+[node name="SightRay" type="RayCast3D" parent="." unique_id=120059107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+enabled = false
+target_position = Vector3(0, 0, -8)
+collision_mask = 3
+debug_shape_custom_color = Color(1.6095817, 1.6095817, 0, 1)
+debug_shape_thickness = 5
+
+[node name="VisionTimer" type="Timer" parent="." unique_id=1097524091]
+wait_time = 0.2
+autostart = true
+
+[node name="Alert" type="Label3D" parent="." unique_id=1498261945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+visible = false
+billboard = 1
+modulate = Color(1, 0, 0, 1)
+text = "!
+"
+font_size = 64
+
+[connection signal="timeout" from="VisionTimer" to="." method="_on_vision_timer_timeout"]
