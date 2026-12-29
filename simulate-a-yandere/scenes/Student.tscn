@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cnyffovgubveu"]
 
-[ext_resource type="Script" uid="uid://bgcdosbyvkr3s" path="res://scenes/Student.gd" id="1_74cq7"]
+[ext_resource type="Script" uid="uid://bgcdosbyvkr3s" path="res://scripts/Student.gd" id="1_74cq7"]
+[ext_resource type="AudioStream" uid="uid://1w6nkbsakvjb" path="res://audio/metal-gear-alert-sound-effect_XKoHReZ.mp3" id="2_r5ah2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_818dx"]
 radius = 0.3
@@ -52,5 +53,9 @@ modulate = Color(1, 0, 0, 1)
 text = "!
 "
 font_size = 64
+
+[node name="AlertSound" type="AudioStreamPlayer3D" parent="." unique_id=635859041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+stream = ExtResource("2_r5ah2")
 
 [connection signal="timeout" from="VisionTimer" to="." method="_on_vision_timer_timeout"]

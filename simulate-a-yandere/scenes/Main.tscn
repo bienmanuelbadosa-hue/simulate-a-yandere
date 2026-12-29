@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cqitkyyoxc3yk" path="res://scenes/Player.tscn" id="1_elqb8"]
 [ext_resource type="PackedScene" uid="uid://cnyffovgubveu" path="res://scenes/Student.tscn" id="2_rvslj"]
+[ext_resource type="Script" uid="uid://67mxktq75k0r" path="res://scripts/Time_Label.gd" id="3_0bbpv"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_818dx"]
 vertices = PackedVector3Array(1.5637817, 0.49999917, -0.10431671, 1.5637817, 0.49999917, -1.1043167, 1.3137817, 0.49999917, -9.854317, -9.436218, 0.49999917, -9.854317, -9.436218, 0.49999917, -0.10431671, 3.3137817, 0.49999917, -1.6043167, 3.5637817, 0.49999917, -0.10431671, 9.063782, 0.49999917, -0.10431671, 1.8137817, 0.49999917, -1.6043167, 9.563782, 0.49999917, -9.854317, 2.5637817, 0.49999917, 9.145683, 2.5637817, 0.49999917, 1.6456833, 1.5637817, 0.49999917, 1.3956833, -9.436218, 0.49999917, 9.145683, 3.5637817, 0.49999917, 1.3956833, 9.563782, 0.49999917, 9.145683)
@@ -21,6 +22,11 @@ navigation_mesh = SubResource("NavigationMesh_818dx")
 
 [node name="Wall" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1463948750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.884283, 1.6893498, -0.35431623)
+use_collision = true
+size = Vector3(0.355, 3.59, 10.035)
+
+[node name="Wall2" type="CSGBox3D" parent="NavigationRegion3D" unique_id=648814209]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.7458284, 1.6893498, 2.6912646)
 use_collision = true
 size = Vector3(0.355, 3.59, 10.035)
 
@@ -52,3 +58,10 @@ gizmo_extents = 1.2
 [node name="Student" parent="." unique_id=557315767 node_paths=PackedStringArray("route") instance=ExtResource("2_rvslj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3268571, -3.2625782)
 route = NodePath("../Route")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1327536971]
+
+[node name="TimeLabel" type="Label" parent="HUD" unique_id=321509942]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("3_0bbpv")

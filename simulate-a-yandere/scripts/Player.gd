@@ -9,6 +9,7 @@ const STAND_HEIGHT = 1.7
 const CROUCH_HEIGHT = 1.0
 
 var is_crouching := false
+var is_suspicious := false
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
@@ -25,14 +26,16 @@ func _input(event: InputEvent) -> void:
 		camera_pivot.rotation.x -= event.relative.y * MOUSE_SENS
 		camera_pivot.rotation.x = clamp(camera_pivot.rotation.x, deg_to_rad(-60), deg_to_rad(40))
 
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") && Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	# Scroll zoom, kept between 1 and 5
 	if event.is_action_pressed("zoom_in"):
 		spring_arm.spring_length = max(spring_arm.spring_length - 0.25, 1.0)
 	if event.is_action_pressed("zoom_out"):
-		spring_arm.spring_length = min(spring_arm.spring_length + 0.25, 5.0)
+		spring_arm.spring_length = min(spring_arm.spring_length + 0.25, 2.0)
 
 func set_crouch(crouch: bool) -> void:
 	is_crouching = crouch
@@ -43,6 +46,14 @@ func set_crouch(crouch: bool) -> void:
 	camera_pivot.position.y = height - 0.2
 
 func _physics_process(delta: float) -> void:
+	#TEMPORARY
+	if Input.is_action_just_pressed("temp_toggle") && is_suspicious:
+		is_suspicious = false
+		print("Just another day")
+	elif Input.is_action_just_pressed("temp_toggle"):
+		is_suspicious = true
+		print("TF ARE YOU DOING!!")
+	
 	if Input.is_action_just_pressed("crouch"):
 		if not is_crouching:
 			set_crouch(true)
